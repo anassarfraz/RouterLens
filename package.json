@@ -1,0 +1,40 @@
+{
+  "name": "routerlens",
+  "version": "1.2.0",
+  "description": "Zero-dependency, local-only, read-only web dashboard for home modems and routers with live speeds, connected devices, real internet status, and slowdown detection.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Anas Sarfraz (https://github.com/anassarfraz)",
+  "homepage": "https://github.com/anassarfraz/RouterLens",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anassarfraz/RouterLens.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anassarfraz/RouterLens/issues"
+  },
+  "keywords": [
+    "router",
+    "modem",
+    "wifi",
+    "network-monitor",
+    "bandwidth",
+    "huawei",
+    "openwrt",
+    "mikrotik",
+    "asuswrt",
+    "ont",
+    "dashboard",
+    "local-first",
+    "zero-dependency"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "node server.mjs --demo",
+    "check": "node --check server.mjs && node --check lib/huawei-client.mjs && node --check lib/huawei-parser.mjs && node --check lib/store.mjs && node --check lib/system-stats.mjs && node --check lib/internet-health.mjs && node --check lib/traffic-analyzer.mjs && node --check lib/adapters/index.mjs && node --check lib/adapters/openwrt-luci.mjs && node --check lib/adapters/mikrotik-rest.mjs && node --check lib/adapters/asus-wrt.mjs && node --check lib/adapters/universal-scanner.mjs && node --check lib/adapters/demo-adapter.mjs && node --check lib/adapters/template-adapter.mjs && node --check public/app.js",
+    "test": "node --test test/routerlens.test.mjs"
+  }
+}
