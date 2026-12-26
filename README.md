@@ -17,6 +17,32 @@ See who is connected to your Wi-Fi, live download/upload speeds, which device is
 
 ---
 
+## Screenshots
+
+*All screenshots below are captured in **Demo Mode** (`node server.mjs --demo`) using 100% synthetic sample data.*
+
+### Overview (Light & Dark Mode)
+![RouterLens Overview — Light Mode](./docs/screenshots/overview-light.png)
+
+<details>
+<summary>View Dark Mode, Slowdown Detector, Devices Table & Built-in Guide</summary>
+
+#### Dark Mode
+![RouterLens Overview — Dark Mode](./docs/screenshots/overview-dark.png)
+
+#### Who Is Using Most Internet & Slowing Others? + Live Charts
+![RouterLens Slowdown Detector and Live Speed Charts](./docs/screenshots/slowdown-and-charts.png)
+
+#### Connected Devices Table (Color-Coded & Honest Attribution)
+![RouterLens Connected Devices Table](./docs/screenshots/devices-table.png)
+
+#### Built-In Printable Guide Modal
+![RouterLens Guide Modal](./docs/screenshots/guide-modal.png)
+
+</details>
+
+---
+
 ## Why RouterLens?
 
 Most ISP fiber modems have confusing admin panels that hide basic answers:

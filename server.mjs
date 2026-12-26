@@ -36,8 +36,8 @@ function getAdapterInstance(id) {
 
 const sysMon = new SystemMonitor();
 const healthMon = new InternetHealthMonitor();
-sysMon.start();
 if (!DEMO_MODE) {
+  sysMon.start();
   healthMon.start();
 }
 
@@ -56,8 +56,48 @@ function getActiveAdapter() {
   return getAdapterInstance(mode);
 }
 
+let demoTick = 0;
+function buildDemoSystemSnapshot() {
+  demoTick++;
+  const now = Date.now();
+  const baseDown = 420_000 + Math.abs(Math.sin(demoTick * 0.5)) * 680_000;
+  const baseUp = 95_000 + Math.abs(Math.cos(demoTick * 0.4)) * 180_000;
+  return {
+    hostname: 'Demo-PC',
+    platform: 'Windows',
+    osRelease: '10.0',
+    uptimeSec: 54_200 + demoTick * 2,
+    cpuPercent: Math.round((13.4 + Math.abs(Math.sin(demoTick * 0.3)) * 6) * 10) / 10,
+    cpuCores: 8,
+    cpuModel: 'Demo CPU',
+    memoryTotalBytes: 16 * 1024 ** 3,
+    memoryUsedBytes: Math.round(7.4 * 1024 ** 3),
+    memoryFreeBytes: Math.round(8.6 * 1024 ** 3),
+    memoryPercent: 46.3,
+    adapter: {
+      name: 'Wi-Fi',
+      ip: '192.168.100.40',
+      mac: '02:00:00:10:00:05',
+      linkSpeed: '866.7 Mbps',
+      downBytesSinceBoot: 642_000_000 + demoTick * 380_000,
+      upBytesSinceBoot: 118_000_000 + demoTick * 90_000,
+      downBps: baseDown,
+      upBps: baseUp,
+      peakDownBps: 2_850_000,
+      peakUpBps: 620_000,
+      todayDownBytes: 412_000_000 + demoTick * 380_000,
+      todayUpBytes: 84_000_000 + demoTick * 90_000,
+    },
+    liveSeries: Array.from({ length: 24 }, (_, i) => ({
+      at: now - (23 - i) * 2000,
+      downBps: 240_000 + Math.abs(Math.sin((demoTick + i) * 0.45)) * 780_000,
+      upBps: 65_000 + Math.abs(Math.cos((demoTick + i) * 0.35)) * 190_000,
+    })),
+  };
+}
+
 function buildApiBundle() {
-  const system = sysMon.getSnapshot();
+  const system = DEMO_MODE ? buildDemoSystemSnapshot() : sysMon.getSnapshot();
   const health = DEMO_MODE
     ? {
         online: true,

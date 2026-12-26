@@ -9,6 +9,8 @@ All notable changes to **RouterLens** are documented here.
 - **One-Click `Trust All Online`:** mark all currently connected family/office devices as Trusted in a single click so future strangers stand out immediately.
 - **Full Snapshot JSON Export** (`/api/export.json`) inside the Export menu.
 - **Copy Sanitized Info** button inside *Fiber & LAN Info* (copies safe model/firmware/counts/ping with zero passwords, MACs, IPs, or serials for GitHub issues).
+- **Privacy-safe Demo Mode system stats** (`Demo-PC`, synthetic adapter metrics, and no background PowerShell worker during `--demo`).
+- **Demo Mode screenshots** in `docs/screenshots/` embedded directly in `README.md`.
 - Unit tests for `diagnoseLatency` and `MonitorStore.trustOnlineDevices`.
 
 ## [1.1.0] - 2026-12-26
